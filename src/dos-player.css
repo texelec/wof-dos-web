@@ -75,9 +75,47 @@ body {
   padding: 0;
 }
 
-#file-picker label {
-  display: block;
-  margin-bottom: 0.5rem;
+.pick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pick-button {
+  display: inline-block;
+  color: #111;
+  background: #ffff55;
+  border-radius: 0.35rem;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+}
+
+.pick-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pick-button:focus-within {
+  outline: 2px solid #55ff55;
+}
+
+.pick-button.secondary {
+  color: #eee;
+  background: #444;
+}
+
+#file-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  columns: 2;
+  font-family: ui-monospace, monospace;
+}
+
+#file-checklist .found {
+  color: #55ff55;
 }
 
 #file-picker button {

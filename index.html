@@ -33,9 +33,16 @@
           autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" />
       </div>
       <form id="file-picker" hidden>
-        <label for="dos-files">Select WOF.EXE and the six original DAT files (all seven at once):</label>
-        <input id="dos-files" type="file" multiple required />
-        <button type="submit">Load selected files</button>
+        <p>Choose the folder that holds the seven game files. If your browser can't pick folders, choose the files
+          (one at a time is fine) or a single <code>.zip</code> instead. The game starts as soon as all seven are found.</p>
+        <div class="pick-buttons">
+          <label class="pick-button" id="folder-button">Choose game folder
+            <input id="dos-folder" type="file" webkitdirectory /></label>
+          <label class="pick-button secondary">Choose files or .zip
+            <input id="dos-files" type="file" multiple /></label>
+        </div>
+        <ul id="file-checklist" aria-label="Game files found"></ul>
+        <button type="button" id="clear-files" hidden>Start over</button>
       </form>
       <button type="button" id="forget-files" hidden>Forget saved game files</button>
     </main>

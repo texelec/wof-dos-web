@@ -4,13 +4,18 @@ import "./dos-player.css";
 import { DOS_FILES, dosFileEntries } from "./dos-files.js";
 import { forgetSavedFiles, loadSavedFiles, saveFiles } from "./saved-files.js";
 import { bindTouchKeys } from "./touch-keys.js";
+import { readZip } from "./zip-reader.js";
 
 const screen = document.querySelector("#dos");
 const status = document.querySelector("#status");
 const picker = document.querySelector("#file-picker");
 const fileInput = document.querySelector("#dos-files");
+const folderInput = document.querySelector("#dos-folder");
+const checklist = document.querySelector("#file-checklist");
+const clearFiles = document.querySelector("#clear-files");
 const touchKeys = document.querySelector("#touch-keys");
 const forget = document.querySelector("#forget-files");
+const collected = new Map();
 let ci;
 
 const dosboxConf = `[dosbox]
@@ -76,28 +81,65 @@ function showFilePicker(message) {
   status.hidden = false;
   status.textContent = message;
   picker.hidden = false;
+  renderChecklist();
 }
 
-const readSelected = (files) => Promise.all([...files]
-  .filter((file) => DOS_FILES.includes(file.name.toUpperCase()))
-  .map(async (file) => ({ name: file.name, contents: new Uint8Array(await file.arrayBuffer()) })));
+function renderChecklist() {
+  checklist.replaceChildren(...DOS_FILES.map((name) => {
+    const item = document.createElement("li");
+    const found = collected.has(name);
+    item.className = found ? "found" : "";
+    item.textContent = `${found ? "\u2713" : "\u2022"} ${name}`;
+    return item;
+  }));
+  clearFiles.hidden = collected.size === 0;
+}
 
-picker.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const submit = picker.querySelector("button[type=submit]");
-  submit.disabled = true;
+const isDosFile = (name) => DOS_FILES.includes(name.toUpperCase());
+
+async function readPicked(fileList) {
+  const found = [];
+  for (const file of fileList) {
+    if (/\.zip$/i.test(file.name)) {
+      found.push(...await readZip(new Uint8Array(await file.arrayBuffer()), isDosFile));
+    } else if (isDosFile(file.name)) {
+      found.push({ name: file.name, contents: new Uint8Array(await file.arrayBuffer()) });
+    }
+  }
+  return found;
+}
+
+async function addPicked(input) {
+  const picked = [...input.files];
+  input.value = "";
+  if (!picked.length) return;
   try {
-    const files = await readSelected(fileInput.files);
+    const found = await readPicked(picked);
+    for (const { name, contents } of found) collected.set(name.toUpperCase(), { name: name.toUpperCase(), contents });
+    const missing = DOS_FILES.filter((name) => !collected.has(name));
+    if (missing.length) {
+      showFilePicker(found.length
+        ? `Found ${collected.size} of 7. Still needed: ${missing.join(", ")}.`
+        : "None of the chosen files are game files. Still needed: " + missing.join(", ") + ".");
+      return;
+    }
+    const files = [...collected.values()];
     dosFileEntries(files);
     await saveFiles(files).catch((error) => console.warn("Couldn't save the game files on this device:", error));
     navigator.storage?.persist?.();
+    status.textContent = "Starting the game...";
     start(files);
     forget.hidden = false;
   } catch (error) {
     showFilePicker(error.message);
-  } finally {
-    submit.disabled = false;
   }
+}
+
+fileInput.addEventListener("change", () => addPicked(fileInput));
+folderInput.addEventListener("change", () => addPicked(folderInput));
+clearFiles.addEventListener("click", () => {
+  collected.clear();
+  showFilePicker("Choose the game files to play. They stay on this device.");
 });
 
 forget.addEventListener("click", async () => {
@@ -128,7 +170,7 @@ try {
     start(saved);
     forget.hidden = false;
   } else {
-    showFilePicker("Select the original game files to play. They stay on this device.");
+    showFilePicker("Choose the game files to play. They stay on this device.");
   }
 } catch (error) {
   showFilePicker(error.message);

@@ -8,7 +8,7 @@ Play the original 1989 CGA DOS version of *Wheel of Fortune* in a web browser, o
 
 ## Game files you need
 
-Pick all seven files together when the page asks for them:
+Put these seven files, and nothing else, in a folder of their own named `wof`:
 
 | File | Purpose |
 | --- | --- |
@@ -22,22 +22,22 @@ Pick all seven files together when the page asks for them:
 
 ## Install on iPhone or iPad
 
-1. **Copy the game files to the phone.** Put the seven files in a folder in the **Files** app, for example *On My iPhone*. AirDrop from a Mac, iCloud Drive, or emailing a `.zip` to yourself all work. If you use a `.zip`, tap it in Files to extract it.
+1. **Copy the `wof` folder to the phone** in the **Files** app, for example to *On My iPhone*. AirDrop from a Mac, iCloud Drive, or emailing a `.zip` of the folder to yourself all work. If you use a `.zip`, tap it in Files to extract it.
 2. **Open the site in Safari:** <https://texelec.github.io/wof-dos-web/>. Chrome for iPhone also works on iOS 16.4 or later, using its own **Share** button.
 3. **Add it to the Home Screen:** tap **Share** (the square with an up arrow), then **Add to Home Screen**, then **Add**.
 4. **Open Wheel from the Home Screen.** Home Screen apps keep their own storage, separate from Safari, so do the next step inside the installed app.
-5. **Load the game files:** tap the file button, then choose **Choose Files** from the menu. Open the folder with the game files, tap **Select** (top right), select all seven files, and tap **Open**. Then tap **Load selected files**.
+5. **Load the game files:** tap **Choose game folder**, go to the `wof` folder (don't open it), select it, and tap **Open**. The game starts once all seven files show a ✓. Folder picking needs iOS 18.4 or later. On older iOS, tap **Choose files or .zip** instead and pick a `.zip` of the `wof` folder (in Files, long-press the folder and tap **Compress**), or pick the files one at a time.
 6. Tap the **Play** triangle.
 
 The app remembers the files. Later launches skip straight to **Play**, and the app works without an internet connection.
 
 ## Install on Android
 
-1. **Copy the game files to the phone,** for example into the **Download** folder. Copy them over a USB cable from a computer, or download them from Google Drive. If you copy a `.zip`, extract it with the **Files by Google** app.
+1. **Copy the `wof` folder to the phone,** for example into the **Download** folder. Copy it over a USB cable from a computer, or download it from Google Drive. If you copy a `.zip`, you can keep it as is or extract it with the **Files by Google** app.
 2. **Open the site in Chrome:** <https://texelec.github.io/wof-dos-web/>
-3. **Install it:** tap the **⋮** menu, then **Add to Home screen** (or **Install app**), then **Install**.
+3. **Install it:** tap the **⋮** menu (top right, next to the address bar), then **Add to Home screen** (or **Install app**), then **Install**. If you don't see **⋮**, you are in another app's built-in browser; open the link in Chrome itself.
 4. **Open Wheel from the home screen or app drawer.**
-5. **Load the game files:** tap **Choose Files** and go to the folder with the game files. Long-press the first file, then tap the other six to select all seven. Tap **Select** and then **Load selected files**.
+5. **Load the game files:** tap **Choose game folder**, open the `wof` folder, and tap **Use this folder**, then **Allow**. The game starts once all seven files show a ✓. Folder picking needs Chrome 132 or later. If your phone only lets you pick single files, tap **Choose files or .zip** instead and pick a `.zip` of the folder, or pick the files one at a time; each pick adds to the ✓ list.
 6. Tap the **Play** triangle.
 
 The app remembers the files and works without an internet connection.
@@ -57,13 +57,13 @@ Turn the phone sideways for a larger picture. **Forget saved game files** at the
 
 ## Playing on a computer
 
-Open the site in a current version of Chrome, Edge, Firefox or Safari. Load the seven files as described above. Then click **Play**, and click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
+Open the site in a current version of Chrome, Edge, Firefox or Safari. Click **Choose game folder** and pick the `wof` folder (a `.zip` or the individual files also work). Then click **Play**, and click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
 
 A typical new game: press any key at the title screen. Answer **How many players?** with F1, F3 or F5. Answer **returning champ?** with F1 (yes) or F3 (no). Type a name if asked, then press any key to start the round.
 
 ## Troubleshooting
 
-- **The page keeps asking for files:** select all seven files in a single pick. The names must match the table above.
+- **The page keeps asking for files:** the list on the page shows which files are still missing (•). Pick the folder again, or pick the missing files; picks add up. The names must match the table above. **Start over** clears the list.
 - **No sound:** tap or click the game screen once; browsers start audio only after a tap or click. On iPhone, also check that the silent switch is off.
 - **The app still shows an old version after an update:** close and reopen it. The new version is used from the next launch.
 - **Opening the downloaded `index.html` file directly doesn't work:** browsers block the emulator on `file://` pages. Use the website, or run your own copy as described below.
