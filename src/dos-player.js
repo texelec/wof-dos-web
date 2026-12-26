@@ -17,6 +17,8 @@ const touchKeys = document.querySelector("#touch-keys");
 const forget = document.querySelector("#forget-files");
 const collected = new Map();
 let ci;
+let dosPlayer;
+let paused = false;
 
 const dosboxConf = `[dosbox]
 machine=cga
@@ -67,12 +69,15 @@ function start(files) {
     renderAspect: "4/3",
     renderBackend: "canvas",
     fsChanges: { local: false },
+    kiosk: true,
     onEvent(event, arg) {
       if (event === "emu-ready") status.hidden = true;
       if (event === "ci-ready") ci = arg;
     },
   });
   player.setNoCloud(true);
+  player.setKiosk(true);
+  dosPlayer = player;
 }
 
 function showFilePicker(message) {
@@ -162,7 +167,22 @@ function setMuted(muted) {
 setMuted(localStorage.getItem("wof-muted") === "1");
 muteButton.addEventListener("click", () => setMuted(!window.wofAudioMuted));
 
+const pauseButton = document.querySelector("#pause-game");
+function setPaused(value) {
+  paused = value;
+  dosPlayer?.setPaused(value);
+  pauseButton.setAttribute("aria-pressed", String(value));
+  pauseButton.setAttribute("aria-label", value ? "Resume game" : "Pause game");
+  pauseButton.textContent = value ? "\u25B6" : "\u23F8";
+}
+pauseButton.addEventListener("click", () => setPaused(!paused));
+
 if (import.meta.env.PROD && "serviceWorker" in navigator && isSecureContext) {
+  // Reload once when an updated version takes over, unless a game is already running.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !ci) location.reload();
+  });
   navigator.serviceWorker.register("sw.js").catch((error) => console.warn("Offline mode unavailable:", error));
 }
 

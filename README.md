@@ -44,18 +44,19 @@ The app remembers the files and works without an internet connection.
 
 ## Playing on a phone
 
-Phones don't have function keys, so the page shows on-screen keys below the game:
+Phones don't have function keys, so the page shows a keypad with the game's keys:
 
 | Button | Use |
 | --- | --- |
 | **F1**, **F3**, **F5** | Answer the game's on-screen prompts (spin, buy a vowel, solve, menu choices) |
 | **▲**, **▼** | Move through lists, such as picking your name from the returning champions |
+| **A**–**Z** | Type names, guess letters and solve puzzles |
 | **Enter** | Confirm or continue |
 | **⌫** | Backspace while typing |
-| **ABC** | Opens the phone keyboard for names, letter guesses and solving |
+| **⏸** | Pauses or resumes the game |
 | **🔊** | Mutes or unmutes the sound; the app remembers the setting |
 
-Turn the phone sideways for a larger picture: the game fills the left side and the keys move to a keypad on the right. **Forget saved game files** at the bottom of the page removes the stored files from the device.
+Turn the phone sideways for a larger picture: the game fills the left side and the keypad moves to the right. **Forget saved game files** at the bottom of the page (portrait only) removes the stored files from the device.
 
 ## Playing on a computer
 

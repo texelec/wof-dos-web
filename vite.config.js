@@ -49,6 +49,12 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith("/local-dos.json")) return;
+  // The page itself is network-first so updates show on the next launch; hashed assets are cache-first.
+  if (event.request.mode === "navigate") {
+    event.respondWith(fetch(event.request)
+      .catch(() => caches.match("./", { cacheName: CACHE })));
+    return;
+  }
   event.respondWith(caches.match(event.request, { ignoreSearch: true, cacheName: CACHE })
     .then((cached) => cached || fetch(event.request)));
 });
