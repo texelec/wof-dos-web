@@ -71,6 +71,8 @@ Before each game, the **Puzzles** button chooses the puzzles to play. Tap it to 
 - **Original 1989:** the puzzles in your own `ANSWERS.DAT`.
 - **Updated:** 356 newer puzzles in the same nine categories, from `data/updated-puzzles.json`.
 
+The updated puzzles were written for this project in the show's style; none are copied from past episodes. [WheelofFortuneAnswer.com](https://wheeloffortuneanswer.com/) keeps a fan archive of puzzles from the TV show, grouped by category, and served as the guide to how the show's categories have changed. The game's nine categories are built into the game files and can't be added to. So themes from the show's newer categories are folded into the closest existing ones: *Landmark* and *On the Map* answers go under **Place**, *Around the House* and *Food & Drink* under **Thing**/**Things**, and *Movie Title* and *Classic TV* under **Title**.
+
 The game chooses puzzles at random and keeps track of which ones it has used, so you don't see repeats until a category runs out. The app saves that record for each set on the device. If you change a set's puzzles, its record starts over.
 
 To change the updated puzzles or add a new set, edit or add a JSON file in `data/`:
