@@ -55,7 +55,7 @@ Phones don't have function keys, so the page shows on-screen keys below the game
 | **ABC** | Opens the phone keyboard for names, letter guesses and solving |
 | **🔊** | Mutes or unmutes the sound; the app remembers the setting |
 
-Turn the phone sideways for a larger picture. **Forget saved game files** at the bottom of the page removes the stored files from the device.
+Turn the phone sideways for a larger picture: the game fills the left side and the keys move to a keypad on the right. **Forget saved game files** at the bottom of the page removes the stored files from the device.
 
 ## Playing on a computer
 

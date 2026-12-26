@@ -169,3 +169,52 @@ body {
     grid-column: span 4;
   }
 }
+
+/* Phones held sideways: game on the left at full height, keypad on the right. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .dos-shell {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    align-content: start;
+    column-gap: 0.5rem;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .dos-shell > * {
+    grid-column: 2;
+  }
+
+  #dos {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 72vw;
+    max-height: none;
+  }
+
+  .dos-shell > p {
+    margin: 0.3rem 0.5rem;
+  }
+
+  #touch-keys {
+    grid-row: 1 / span 10;
+    align-self: stretch;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+  }
+
+  #touch-keys button, #touch-keys button:nth-of-type(-n + 5) {
+    grid-column: auto;
+    padding-block: 0;
+    font-size: 1.1rem;
+  }
+
+  #forget-files {
+    display: none;
+  }
+}
