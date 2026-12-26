@@ -149,6 +149,19 @@ forget.addEventListener("click", async () => {
 
 bindTouchKeys(touchKeys, () => ci);
 
+const muteButton = document.querySelector("#mute-audio");
+function setMuted(muted) {
+  window.wofAudioMuted = muted;
+  localStorage.setItem("wof-muted", muted ? "1" : "0");
+  muteButton.setAttribute("aria-pressed", String(muted));
+  muteButton.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+  muteButton.textContent = muted ? "\u{1F507}" : "\u{1F50A}";
+  const output = window.wofAudioOutput;
+  if (output) output.gain.setTargetAtTime(muted ? 0 : 1, output.context.currentTime, 0.01);
+}
+setMuted(localStorage.getItem("wof-muted") === "1");
+muteButton.addEventListener("click", () => setMuted(!window.wofAudioMuted));
+
 if (import.meta.env.PROD && "serviceWorker" in navigator && isSecureContext) {
   navigator.serviceWorker.register("sw.js").catch((error) => console.warn("Offline mode unavailable:", error));
 }

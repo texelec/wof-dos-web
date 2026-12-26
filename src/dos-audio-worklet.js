@@ -122,6 +122,10 @@ const contextCode = 'new AudioContext({latencyHint:"interactive"})';
 // default context would call the worklet ~3000 times per second.
 const contextPatch = '(()=>{try{return new AudioContext({latencyHint:"interactive",sampleRate:44100})}' +
   'catch(e){return new AudioContext({latencyHint:"interactive"})}})()';
+// Routes the output through a gain node the page uses for its mute button.
+const outputCode = "s.connect(t.destination)";
+const outputPatch = "(window.wofAudioOutput=t.createGain(),window.wofAudioOutput.gain.value=window.wofAudioMuted?0:1," +
+  "s.connect(window.wofAudioOutput).connect(t.destination))";
 
 export function patchEmulatorsJs(source) {
   const start = source.indexOf(workletStart);
@@ -130,5 +134,6 @@ export function patchEmulatorsJs(source) {
   const patched = source.slice(0, start) + "n.audioWorkletCode=" + JSON.stringify(audioWorkletCode) +
     source.slice(end + workletEnd.length);
   if (patched.split(contextCode).length !== 2) throw new Error("js-dos AudioContext not found; check the pinned js-dos version.");
-  return patched.replace(contextCode, contextPatch);
+  if (patched.split(outputCode).length !== 2) throw new Error("js-dos audio output not found; check the pinned js-dos version.");
+  return patched.replace(contextCode, contextPatch).replace(outputCode, outputPatch);
 }

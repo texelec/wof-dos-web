@@ -20,6 +20,7 @@ test("patches the pinned js-dos bundle with the replacement worklet and a 44.1 k
   const patched = patchEmulatorsJs(source);
   assert.ok(patched.includes(JSON.stringify(audioWorkletCode)));
   assert.ok(patched.includes('sampleRate:44100'));
+  assert.ok(patched.includes("s.connect(window.wofAudioOutput).connect(t.destination)"));
   assert.doesNotThrow(() => new Function(patched));
 });
 

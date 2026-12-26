@@ -53,6 +53,7 @@ Phones don't have function keys, so the page shows on-screen keys below the game
 | **Enter** | Confirm or continue |
 | **⌫** | Backspace while typing |
 | **ABC** | Opens the phone keyboard for names, letter guesses and solving |
+| **🔊** | Mutes or unmutes the sound; the app remembers the setting |
 
 Turn the phone sideways for a larger picture. **Forget saved game files** at the bottom of the page removes the stored files from the device.
 
