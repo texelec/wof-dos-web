@@ -1,0 +1,26 @@
+{
+  "format": "wof-puzzle-pack",
+  "version": 1,
+  "puzzles": [
+    {"id":"sample-001","category":"PLACE","answer":"NEW YORK CITY","source":"sample","enabled":true},
+    {"id":"sample-002","category":"PHRASE","answer":"ONE STEP AT A TIME","source":"sample","enabled":true},
+    {"id":"sample-003","category":"THING","answer":"POLARIZED SUNGLASSES","source":"sample","enabled":true},
+    {"id":"sample-004","category":"TITLE","answer":"THE SOUND OF MUSIC","source":"sample","enabled":true},
+    {"id":"sample-005","category":"PHRASE","answer":"A BIRD IN THE HAND","source":"sample","enabled":true},
+    {"id":"sample-006","category":"PERSON","answer":"MARILYN MONROE","source":"sample","enabled":true},
+    {"id":"sample-007","category":"PLACE","answer":"GRAND CANYON","source":"sample","enabled":true},
+    {"id":"sample-008","category":"THING","answer":"SEVENTEEN FOOT FISHING BOAT","source":"sample","enabled":true},
+    {"id":"sample-009","category":"PHRASE","answer":"BETTER LATE THAN NEVER","source":"sample","enabled":true},
+    {"id":"sample-010","category":"PERSON","answer":"ABRAHAM LINCOLN","source":"sample","enabled":true},
+    {"id":"sample-011","category":"PLACE","answer":"NIAGARA FALLS","source":"sample","enabled":true},
+    {"id":"sample-012","category":"THING","answer":"BIRTHDAY CAKE","source":"sample","enabled":true},
+    {"id":"sample-013","category":"TITLE","answer":"THE WIZARD OF OZ","source":"sample","enabled":true},
+    {"id":"sample-014","category":"PHRASE","answer":"PIECE OF CAKE","source":"sample","enabled":true},
+    {"id":"sample-015","category":"PERSON","answer":"ALBERT EINSTEIN","source":"sample","enabled":true},
+    {"id":"sample-016","category":"PLACE","answer":"EIFFEL TOWER","source":"sample","enabled":true},
+    {"id":"sample-017","category":"THING","answer":"ROLLER COASTER","source":"sample","enabled":true},
+    {"id":"sample-018","category":"TITLE","answer":"GONE WITH THE WIND","source":"sample","enabled":true},
+    {"id":"sample-019","category":"PHRASE","answer":"TIME FLIES WHEN YOU ARE HAVING FUN","source":"sample","enabled":true},
+    {"id":"sample-020","category":"THING","answer":"PEANUT BUTTER SANDWICH","source":"sample","enabled":true}
+  ]
+}

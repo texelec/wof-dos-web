@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Wheel" />
+    <!-- js-dos evaluates its local Emscripten loader and creates a blob audio worklet. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <title>Wheel of Fortune (DOS)</title>
+  </head>
+  <body>
+    <main class="dos-shell">
+      <h1>Wheel of Fortune <span>(DOS)</span></h1>
+      <p class="intro">Select Play, then click the DOS screen for keyboard input. The game uses
+        <kbd>F1</kbd>, <kbd>F3</kbd>, <kbd>F5</kbd>, and <kbd>Enter</kbd>.</p>
+      <p id="status" role="status">Loading the game files...</p>
+      <div id="dos" aria-label="DOSBox player" hidden></div>
+      <div id="touch-keys" hidden>
+        <button type="button" data-key="f1">F1</button>
+        <button type="button" data-key="f3">F3</button>
+        <button type="button" data-key="f5">F5</button>
+        <button type="button" data-key="enter">Enter</button>
+        <button type="button" data-key="backspace" aria-label="Backspace">&#9003;</button>
+        <button type="button" id="type-letters">ABC</button>
+        <input id="soft-keyboard" type="text" aria-label="Type letters into the game"
+          autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" />
+      </div>
+      <form id="file-picker" hidden>
+        <label for="dos-files">Select WOF.EXE and the six original DAT files (all seven at once):</label>
+        <input id="dos-files" type="file" multiple required />
+        <button type="submit">Load selected files</button>
+      </form>
+      <button type="button" id="forget-files" hidden>Forget saved game files</button>
+    </main>
+    <script type="module" src="/src/dos-player.js"></script>
+  </body>
+</html>

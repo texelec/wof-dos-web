@@ -1,0 +1,21 @@
+# Dependencies, builds, local tools
+node_modules/
+dist/
+tools/
+
+# Original game files - each player supplies their own copy
+*.EXE
+*.exe
+*.DAT
+*.dat
+
+# Ghidra project (embeds WOF.EXE) and output extracted from the game
+decompile/ghidra-project/
+decompile/all-functions.c
+decompile/answers-candidates.json
+decompile/strings.txt
+decompile/functions.txt
+decompile/dat-xrefs.txt
+decompile/data-file-refs.txt
+decompile/data-instructions.txt
+decompile/decompiled.txt

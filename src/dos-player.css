@@ -1,0 +1,118 @@
+body {
+  margin: 0;
+  background: #111;
+  color: #eee;
+  font-family: system-ui, sans-serif;
+}
+
+.dos-shell {
+  width: min(100% - 2rem, 65rem);
+  margin: 1rem auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dos-shell h1 {
+  font-size: 1.65rem;
+  font-weight: 650;
+}
+
+.dos-shell h1 span {
+  color: #bbb;
+  font-weight: 400;
+}
+
+.dos-shell > p, #file-picker {
+  margin-block: 0.6rem 0.9rem;
+}
+
+#dos {
+  width: 100%;
+  height: clamp(250px, 72dvh, 780px);
+}
+
+#touch-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+#touch-keys[hidden], #dos[hidden] {
+  display: none;
+}
+
+#touch-keys button, #file-picker button, #forget-files {
+  font: inherit;
+  color: #111;
+  background: #ffff55;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.9rem;
+  min-width: 3.2rem;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#touch-keys button[data-key="enter"] {
+  background: #ff5555;
+}
+
+#type-letters {
+  background: #55ff55 !important;
+}
+
+/* Kept focusable (iOS won't open the keyboard for hidden fields) but invisible. */
+#soft-keyboard {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  font-size: 16px;
+  border: 0;
+  padding: 0;
+}
+
+#file-picker label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+#file-picker button {
+  margin-top: 0.5rem;
+}
+
+#forget-files {
+  margin-top: 1rem;
+  background: #444;
+  color: #eee;
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+  .dos-shell {
+    width: 100%;
+    margin: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .dos-shell h1, .intro {
+    display: none;
+  }
+
+  .dos-shell > p, #file-picker, #touch-keys, #forget-files {
+    margin-inline: 0.5rem;
+  }
+
+  #dos {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 80dvh;
+  }
+
+  #touch-keys button {
+    flex: 1;
+    padding-block: 0.8rem;
+  }
+}

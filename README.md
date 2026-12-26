@@ -1,0 +1,112 @@
+# Wheel of Fortune (DOS) in the browser
+
+Play the original 1989 CGA DOS version of *Wheel of Fortune* in a web browser, on a computer or a phone. The game runs unmodified inside [js-dos](https://js-dos.com/) (DOSBox compiled to WebAssembly). This is not a remake or a source port.
+
+**Play it here:** <https://texelec.github.io/wof-dos-web/>
+
+> **You need your own copy of the game.** This repository and the website do not include the game files. You provide them once, and they stay on your device. They are never uploaded.
+
+## Game files you need
+
+Pick all seven files together when the page asks for them:
+
+| File | Purpose |
+| --- | --- |
+| `WOF.EXE` | The game program |
+| `ANSWERS.DAT` | Puzzles |
+| `CHAMPS.DAT` | Returning champions list |
+| `CLIST.DAT` | Category list |
+| `GIRL.DAT` | Hostess graphics |
+| `VALUES.DAT` | Wheel values |
+| `WHEELS.DAT` | Wheel graphics |
+
+## Install on iPhone or iPad
+
+1. **Copy the game files to the phone.** Put the seven files in a folder in the **Files** app, for example *On My iPhone*. AirDrop from a Mac, iCloud Drive, or emailing a `.zip` to yourself all work. If you use a `.zip`, tap it in Files to extract it.
+2. **Open the site in Safari:** <https://texelec.github.io/wof-dos-web/>. Chrome for iPhone also works on iOS 16.4 or later, using its own **Share** button.
+3. **Add it to the Home Screen:** tap **Share** (the square with an up arrow), then **Add to Home Screen**, then **Add**.
+4. **Open Wheel from the Home Screen.** Home Screen apps keep their own storage, separate from Safari, so do the next step inside the installed app.
+5. **Load the game files:** tap the file button, then choose **Choose Files** from the menu. Open the folder with the game files, tap **Select** (top right), select all seven files, and tap **Open**. Then tap **Load selected files**.
+6. Tap the **Play** triangle.
+
+The app remembers the files. Later launches skip straight to **Play**, and the app works without an internet connection.
+
+## Install on Android
+
+1. **Copy the game files to the phone,** for example into the **Download** folder. Copy them over a USB cable from a computer, or download them from Google Drive. If you copy a `.zip`, extract it with the **Files by Google** app.
+2. **Open the site in Chrome:** <https://texelec.github.io/wof-dos-web/>
+3. **Install it:** tap the **⋮** menu, then **Add to Home screen** (or **Install app**), then **Install**.
+4. **Open Wheel from the home screen or app drawer.**
+5. **Load the game files:** tap **Choose Files** and go to the folder with the game files. Long-press the first file, then tap the other six to select all seven. Tap **Select** and then **Load selected files**.
+6. Tap the **Play** triangle.
+
+The app remembers the files and works without an internet connection.
+
+## Playing on a phone
+
+Phones don't have function keys, so the page shows on-screen keys below the game:
+
+| Button | Use |
+| --- | --- |
+| **F1**, **F3**, **F5** | Answer the game's on-screen prompts (spin, buy a vowel, solve, menu choices) |
+| **Enter** | Confirm or continue |
+| **⌫** | Backspace while typing |
+| **ABC** | Opens the phone keyboard for names, letter guesses and solving |
+
+Turn the phone sideways for a larger picture. **Forget saved game files** at the bottom of the page removes the stored files from the device.
+
+## Playing on a computer
+
+Open the site in a current version of Chrome, Edge, Firefox or Safari. Load the seven files as described above. Then click **Play**, and click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
+
+A typical new game: press any key at the title screen. Answer **How many players?** with F1, F3 or F5. Answer **returning champ?** with F1 (yes) or F3 (no). Type a name if asked, then press any key to start the round.
+
+## Troubleshooting
+
+- **The page keeps asking for files:** select all seven files in a single pick. The names must match the table above.
+- **No sound:** tap or click the game screen once; browsers start audio only after a tap or click. On iPhone, also check that the silent switch is off.
+- **The app still shows an old version after an update:** close and reopen it. The new version is used from the next launch.
+- **Opening the downloaded `index.html` file directly doesn't work:** browsers block the emulator on `file://` pages. Use the website, or run your own copy as described below.
+
+## Run or host your own copy
+
+Requires [Node.js](https://nodejs.org/) 20.19 or newer.
+
+```sh
+git clone https://github.com/texelec/wof-dos-web.git
+cd wof-dos-web
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+Open <http://127.0.0.1:5173/>. If the seven game files are in the project folder, the local preview server loads them automatically; the game never writes to them. Otherwise, use the file picker.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with live reload |
+| `npm run build` | Builds the static site into `dist/` |
+| `npm run preview` | Serves `dist/` locally |
+| `npm run serve:lan` | Serves `dist/` to other devices on your Wi-Fi, for quick tests. Offline mode and installing need HTTPS. |
+| `npm test` | Runs the tests |
+
+To host it yourself, upload `dist/` to any static HTTPS host. The host must serve `.wasm` files as `application/wasm`; GitHub Pages, Netlify and Cloudflare Pages all do. This repository deploys to GitHub Pages on every push to `main`, using `.github/workflows/pages.yml`.
+
+## How it works
+
+- `index.html` and `src/dos-player.js`: the player page. It loads the game files, stores them in the browser's IndexedDB, and starts js-dos with a fixed DOSBox configuration (CGA, 3000 cycles, PC speaker).
+- `src/touch-keys.js`: the on-screen keys for phones.
+- `src/dos-audio-worklet.js`: replaces the js-dos audio output. With default settings, DOSBox delivered 12–30% more samples than its declared rate, which made the stock audio buffer grow and skip. The replacement resamples at the measured input rate and keeps about 100 ms buffered. It also runs the audio context at 44.1 kHz. The DOSBox mixer uses `blocksize=512` and `prebuffer=0`.
+- `vite.config.js`: copies the patched js-dos files into the build, and generates the offline service worker (`sw.js`) and the local-preview file route.
+
+## Other parts of this repository
+
+- `remake.html`: an early, separate remake prototype with a puzzle editor. It uses its own sample puzzle pack (`data/puzzles.json`) and does not change the original game. Edits are kept in browser storage and can be exported or imported as JSON.
+- `decompile/`: notes and scripts for studying `WOF.EXE` with Ghidra. See [decompile/README.md](decompile/README.md).
+
+## License and credits
+
+*Wheel of Fortune* is a trademark of Califon Productions, Inc. The DOS game is © 1989 GameTek/IJE, Inc. This project is unaffiliated with them and does not distribute the game.
+
+The player is built on [js-dos](https://github.com/caiiiycuk/js-dos) and [DOSBox](https://www.dosbox.com/).
