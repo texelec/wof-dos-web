@@ -15,7 +15,7 @@ Put these seven files, and nothing else, in a folder of their own named `wof`:
 | `WOF.EXE` | The game program |
 | `ANSWERS.DAT` | Puzzles |
 | `CHAMPS.DAT` | Returning champions list |
-| `CLIST.DAT` | Category list |
+| `CLIST.DAT` | Champion names and winnings |
 | `GIRL.DAT` | Hostess graphics |
 | `VALUES.DAT` | Wheel values |
 | `WHEELS.DAT` | Wheel graphics |
@@ -27,9 +27,9 @@ Put these seven files, and nothing else, in a folder of their own named `wof`:
 3. **Add it to the Home Screen:** tap **Share** (the square with an up arrow), then **Add to Home Screen**, then **Add**.
 4. **Open Wheel from the Home Screen.** Home Screen apps keep their own storage, separate from Safari, so do the next step inside the installed app.
 5. **Load the game files:** tap **Choose game folder**, go to the `wof` folder (don't open it), select it, and tap **Open**. The game starts once all seven files show a ✓. Folder picking needs iOS 18.4 or later. On older iOS, tap **Choose files or .zip** instead and pick a `.zip` of the `wof` folder (in Files, long-press the folder and tap **Compress**), or pick the files one at a time.
-6. Tap the **Play** triangle.
+6. Pick a puzzle set with the **Puzzles** button (see [Puzzle sets](#puzzle-sets)), then tap **Play**.
 
-The app remembers the files. Later launches skip straight to **Play**, and the app works without an internet connection.
+The app remembers the files. Later launches go straight to the **Puzzles** and **Play** buttons, and the app works without an internet connection.
 
 ## Install on Android
 
@@ -38,7 +38,7 @@ The app remembers the files. Later launches skip straight to **Play**, and the a
 3. **Install it:** tap the **⋮** menu (top right, next to the address bar), then **Add to Home screen** (or **Install app**), then **Install**. If you don't see **⋮**, you are in another app's built-in browser; open the link in Chrome itself.
 4. **Open Wheel from the home screen or app drawer.**
 5. **Load the game files:** tap **Choose game folder**, open the `wof` folder, and tap **Use this folder**, then **Allow**. The game starts once all seven files show a ✓. Folder picking needs Chrome 132 or later. If your phone only lets you pick single files, tap **Choose files or .zip** instead and pick a `.zip` of the folder, or pick the files one at a time; each pick adds to the ✓ list.
-6. Tap the **Play** triangle.
+6. Pick a puzzle set with the **Puzzles** button, then tap **Play**.
 
 The app remembers the files and works without an internet connection.
 
@@ -53,16 +53,45 @@ Phones don't have function keys, so the page shows a keypad with the game's keys
 | **A**–**Z** | Type names, guess letters and solve puzzles |
 | **Enter** | Confirm or continue |
 | **⌫** | Backspace while typing |
-| **⏸** | Pauses or resumes the game |
-| **🔊** | Mutes or unmutes the sound; the app remembers the setting |
+| **Pause** | Pauses or resumes the game |
+| **Mute** | Mutes or unmutes the sound; the app remembers the setting |
 
 Turn the phone sideways for a larger picture: the game fills the left side and the keypad moves to the right. **Forget saved game files** at the bottom of the page (portrait only) removes the stored files from the device.
 
 ## Playing on a computer
 
-Open the site in a current version of Chrome, Edge, Firefox or Safari. Click **Choose game folder** and pick the `wof` folder (a `.zip` or the individual files also work). Then click **Play**, and click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
+Open the site in a current version of Chrome, Edge, Firefox or Safari. Click **Choose game folder** and pick the `wof` folder (a `.zip` or the individual files also work). Pick a puzzle set and click **Play**, then click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
 
 A typical new game: press any key at the title screen. Answer **How many players?** with F1, F3 or F5. Answer **returning champ?** with F1 (yes) or F3 (no); for yes, pick your name with the up/down arrows and press Enter. Type a name if asked, then press any key to start the round.
+
+## Puzzle sets
+
+Before each game, the **Puzzles** button chooses the puzzles to play. Tap it to switch sets; the button disappears once the game starts.
+
+- **Original 1989:** the puzzles in your own `ANSWERS.DAT`.
+- **Updated:** 356 newer puzzles in the same nine categories, from `data/updated-puzzles.json`.
+
+The game chooses puzzles at random and keeps track of which ones it has used, so you don't see repeats until a category runs out. The app saves that record for each set on the device. If you change a set's puzzles, its record starts over.
+
+To change the updated puzzles or add a new set, edit or add a JSON file in `data/`:
+
+```json
+{
+  "format": "wof-puzzle-pack",
+  "version": 1,
+  "name": "Updated",
+  "puzzles": [
+    { "category": "Phrase", "answer": "Ready set go" },
+    { "category": "Place", "answer": "Golden Gate Bridge" }
+  ]
+}
+```
+
+- **Categories:** Place, Person, Thing, Fictional Character, Phrase, Things, Title, People, Same Name.
+- **Answers:** letters, spaces, apostrophes, periods and hyphens only. The board has four rows: 11 letters on the top row and 12 on each of the others. Words are placed one per row when possible and joined when needed. To set the rows yourself, add `"rows": ["", "FIRST ROW", "SECOND ROW", ""]`.
+- **Size:** up to 1,054 puzzles per set.
+
+A new file also needs an entry in `PUZZLE_SETS` in `src/puzzle-sets.js`. Run `npm test` to check that every puzzle fits the board.
 
 ## Troubleshooting
 
@@ -100,6 +129,7 @@ To host it yourself, upload `dist/` to any static HTTPS host. The host must serv
 
 - `index.html` and `src/dos-player.js`: the player page. It loads the game files, stores them in the browser's IndexedDB, and starts js-dos with a fixed DOSBox configuration (CGA, 3000 cycles, PC speaker).
 - `src/touch-keys.js`: the on-screen keys for phones.
+- `src/answers-dat.js` and `src/puzzle-sets.js`: read and write the game's `ANSWERS.DAT` format, build the file for the chosen puzzle set, and save which puzzles the game has used. The browser copy of the game's files is discarded when the page closes, so the app saves this record itself.
 - `src/dos-audio-worklet.js`: replaces the js-dos audio output. With default settings, DOSBox delivered 12–30% more samples than its declared rate, which made the stock audio buffer grow and skip. The replacement resamples at the measured input rate and keeps about 100 ms buffered. It also runs the audio context at 44.1 kHz. The DOSBox mixer uses `blocksize=512` and `prebuffer=0`.
 - `vite.config.js`: copies the patched js-dos files into the build, and generates the offline service worker (`sw.js`) and the local-preview file route.
 

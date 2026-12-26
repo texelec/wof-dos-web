@@ -61,7 +61,7 @@ body {
   display: none;
 }
 
-#touch-keys button, #file-picker button, #forget-files {
+#touch-keys button, #file-picker button, #forget-files, #launch button {
   font: inherit;
   color: #111;
   background: #ffff55;
@@ -75,6 +75,26 @@ body {
 
 #touch-keys .key-row button[data-key="enter"] {
   background: #ff5555;
+}
+
+#launch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 0.6rem 0.9rem;
+}
+
+#launch[hidden] {
+  display: none;
+}
+
+#launch button {
+  padding: 0.8rem 1.3rem;
+}
+
+#puzzle-set {
+  color: #eee !important;
+  background: #444 !important;
 }
 
 #mute-audio[aria-pressed="true"], #pause-game[aria-pressed="true"] {

@@ -3,6 +3,7 @@ import "js-dos/dist/js-dos.js";
 import "./dos-player.css";
 import { DOS_FILES, dosFileEntries } from "./dos-files.js";
 import { forgetSavedFiles, loadSavedFiles, saveFiles } from "./saved-files.js";
+import { currentSet, nextSet, prepareAnswers } from "./puzzle-sets.js";
 import { bindTouchKeys } from "./touch-keys.js";
 import { readZip } from "./zip-reader.js";
 
@@ -15,6 +16,9 @@ const checklist = document.querySelector("#file-checklist");
 const clearFiles = document.querySelector("#clear-files");
 const touchKeys = document.querySelector("#touch-keys");
 const forget = document.querySelector("#forget-files");
+const launchPanel = document.querySelector("#launch");
+const puzzleSetButton = document.querySelector("#puzzle-set");
+const playButton = document.querySelector("#play-game");
 const collected = new Map();
 let ci;
 let dosPlayer;
@@ -54,8 +58,38 @@ cd game
 WOF.EXE
 `;
 
+let pendingFiles;
+
+function showPuzzleSet() {
+  puzzleSetButton.textContent = `Puzzles: ${currentSet().label}`;
+}
+
+// Shows the puzzle set choice; the game starts when Play is pressed.
+function launch(files) {
+  dosFileEntries(files);
+  pendingFiles = files;
+  picker.hidden = true;
+  status.hidden = true;
+  showPuzzleSet();
+  launchPanel.hidden = false;
+}
+
+puzzleSetButton.addEventListener("click", () => {
+  nextSet();
+  showPuzzleSet();
+});
+
+playButton.addEventListener("click", () => {
+  launchPanel.hidden = true;
+  forget.hidden = true;
+  start(pendingFiles);
+});
+
 function start(files) {
   const initFs = dosFileEntries(files);
+  const answers = initFs.find((entry) => entry.path === "game/ANSWERS.DAT");
+  const { bytes, saveProgress } = prepareAnswers(currentSet(), answers.contents);
+  answers.contents = bytes;
   screen.hidden = false;
   touchKeys.hidden = false;
   picker.hidden = true;
@@ -70,11 +104,16 @@ function start(files) {
     renderBackend: "canvas",
     fsChanges: { local: false },
     kiosk: true,
+    autoStart: true,
     onEvent(event, arg) {
       if (event === "emu-ready") status.hidden = true;
       if (event === "ci-ready") ci = arg;
     },
   });
+  // Keep the game's record of used puzzles so the next launch continues from it.
+  const save = () => ci?.fsReadFile("game/ANSWERS.DAT").then(saveProgress, () => {});
+  setInterval(save, 5000);
+  document.addEventListener("visibilitychange", () => document.hidden && save());
   player.setNoCloud(true);
   player.setKiosk(true);
   dosPlayer = player;
@@ -132,8 +171,7 @@ async function addPicked(input) {
     dosFileEntries(files);
     await saveFiles(files).catch((error) => console.warn("Couldn't save the game files on this device:", error));
     navigator.storage?.persist?.();
-    status.textContent = "Starting the game...";
-    start(files);
+    launch(files);
     forget.hidden = false;
   } catch (error) {
     showFilePicker(error.message);
@@ -159,8 +197,7 @@ function setMuted(muted) {
   window.wofAudioMuted = muted;
   localStorage.setItem("wof-muted", muted ? "1" : "0");
   muteButton.setAttribute("aria-pressed", String(muted));
-  muteButton.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
-  muteButton.textContent = muted ? "\u{1F507}" : "\u{1F50A}";
+  muteButton.textContent = muted ? "Unmute" : "Mute";
   const output = window.wofAudioOutput;
   if (output) output.gain.setTargetAtTime(muted ? 0 : 1, output.context.currentTime, 0.01);
 }
@@ -172,8 +209,7 @@ function setPaused(value) {
   paused = value;
   dosPlayer?.setPaused(value);
   pauseButton.setAttribute("aria-pressed", String(value));
-  pauseButton.setAttribute("aria-label", value ? "Resume game" : "Pause game");
-  pauseButton.textContent = value ? "\u25B6" : "\u23F8";
+  pauseButton.textContent = value ? "Resume" : "Pause";
 }
 pauseButton.addEventListener("click", () => setPaused(!paused));
 
@@ -198,9 +234,9 @@ async function localFiles() {
 try {
   const local = await localFiles().catch(() => null);
   const saved = local ? null : await loadSavedFiles().catch(() => null);
-  if (local) start(local);
+  if (local) launch(local);
   else if (saved) {
-    start(saved);
+    launch(saved);
     forget.hidden = false;
   } else {
     showFilePicker("Choose the game files to play. They stay on this device.");

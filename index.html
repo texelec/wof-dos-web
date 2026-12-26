@@ -18,9 +18,13 @@
   <body>
     <main class="dos-shell">
       <h1>Wheel of Fortune <span>(DOS)</span></h1>
-      <p class="intro">Select Play, then click the DOS screen for keyboard input, or use the keys below the game. The game uses
+      <p class="intro">Choose a puzzle set and select Play. Use your keyboard or the keys below the game. The game uses
         <kbd>F1</kbd>, <kbd>F3</kbd>, <kbd>F5</kbd>, and <kbd>Enter</kbd>.</p>
       <p id="status" role="status">Loading the game files...</p>
+      <div id="launch" hidden>
+        <button type="button" id="puzzle-set">Puzzles: Original 1989</button>
+        <button type="button" id="play-game">Play</button>
+      </div>
       <div id="dos" aria-label="DOSBox player" hidden></div>
       <div id="touch-keys" hidden>
         <div class="key-row">
@@ -29,8 +33,8 @@
           <button type="button" data-key="f5">F5</button>
           <button type="button" data-key="up" aria-label="Up arrow">&#9650;</button>
           <button type="button" data-key="down" aria-label="Down arrow">&#9660;</button>
-          <button type="button" id="pause-game" aria-pressed="false" aria-label="Pause game">&#9208;</button>
-          <button type="button" id="mute-audio" aria-pressed="false" aria-label="Mute sound">&#128266;</button>
+          <button type="button" id="pause-game" aria-pressed="false" >Pause</button>
+          <button type="button" id="mute-audio" aria-pressed="false" >Mute</button>
         </div>
         <div class="key-row letters">QWERTYUIOP</div>
         <div class="key-row letters">ASDFGHJKL<button type="button" data-key="enter" class="wide">Enter</button></div>
