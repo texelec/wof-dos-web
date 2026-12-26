@@ -5,6 +5,7 @@ import { DOS_FILES, dosFileEntries } from "./dos-files.js";
 import { forgetSavedFiles, loadSavedFiles, saveFiles } from "./saved-files.js";
 import { currentSet, nextSet, prepareAnswers } from "./puzzle-sets.js";
 import { bindTouchKeys } from "./touch-keys.js";
+import { seedWofExe } from "./wof-exe.js";
 import { readZip } from "./zip-reader.js";
 
 const screen = document.querySelector("#dos");
@@ -90,6 +91,8 @@ function start(files) {
   const answers = initFs.find((entry) => entry.path === "game/ANSWERS.DAT");
   const { bytes, saveProgress } = prepareAnswers(currentSet(), answers.contents);
   answers.contents = bytes;
+  const exe = initFs.find((entry) => entry.path === "game/WOF.EXE");
+  exe.contents = seedWofExe(exe.contents);
   screen.hidden = false;
   touchKeys.hidden = false;
   picker.hidden = true;
