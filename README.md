@@ -49,6 +49,7 @@ Phones don't have function keys, so the page shows on-screen keys below the game
 | Button | Use |
 | --- | --- |
 | **F1**, **F3**, **F5** | Answer the game's on-screen prompts (spin, buy a vowel, solve, menu choices) |
+| **▲**, **▼** | Move through lists, such as picking your name from the returning champions |
 | **Enter** | Confirm or continue |
 | **⌫** | Backspace while typing |
 | **ABC** | Opens the phone keyboard for names, letter guesses and solving |
@@ -59,7 +60,7 @@ Turn the phone sideways for a larger picture. **Forget saved game files** at the
 
 Open the site in a current version of Chrome, Edge, Firefox or Safari. Click **Choose game folder** and pick the `wof` folder (a `.zip` or the individual files also work). Then click **Play**, and click the game screen so it receives keyboard input. Use the real **F1**, **F3**, **F5**, **Enter**, letter and arrow keys.
 
-A typical new game: press any key at the title screen. Answer **How many players?** with F1, F3 or F5. Answer **returning champ?** with F1 (yes) or F3 (no). Type a name if asked, then press any key to start the round.
+A typical new game: press any key at the title screen. Answer **How many players?** with F1, F3 or F5. Answer **returning champ?** with F1 (yes) or F3 (no); for yes, pick your name with the up/down arrows and press Enter. Type a name if asked, then press any key to start the round.
 
 ## Troubleshooting
 

@@ -1,5 +1,5 @@
 // js-dos key codes (GLFW numbering).
-const KEY = { enter: 257, backspace: 259, esc: 256, space: 32, f1: 290, f3: 292, f5: 294 };
+const KEY = { enter: 257, backspace: 259, esc: 256, space: 32, up: 265, down: 264, f1: 290, f3: 292, f5: 294 };
 
 function charToKey(ch) {
   if (/^[A-Z0-9]$/.test(ch)) return ch.charCodeAt(0);

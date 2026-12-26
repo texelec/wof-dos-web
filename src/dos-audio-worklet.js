@@ -29,6 +29,9 @@ class Processor extends AudioWorkletProcessor {
     this.blendLeft = 0;
     this.windowIn = 0;
     this.windowOut = 0;
+    this.longIn = 0;
+    this.longOut = 0;
+    this.locked = false;
   }
 
   trim() {
@@ -48,11 +51,16 @@ class Processor extends AudioWorkletProcessor {
   measure(frames) {
     this.windowOut += frames;
     if (this.windowOut < sampleRate / 2) return;
-    const measured = this.windowIn * sampleRate / this.windowOut;
-    this.rate += (measured - this.rate) * 0.5;
-    this.rate = Math.max(this.sourceRate * 0.5, Math.min(this.sourceRate * 2, this.rate));
+    // Averages over ~16 s so bursty delivery can't make the pitch wobble.
+    this.longIn = this.longIn * 0.97 + this.windowIn;
+    this.longOut = this.longOut * 0.97 + this.windowOut;
     this.windowIn = 0;
     this.windowOut = 0;
+    if (this.longOut < sampleRate * 1.5) return;
+    const measured = this.longIn * sampleRate / this.longOut;
+    this.rate += (measured - this.rate) * (this.locked ? 0.2 : 1);
+    this.locked = true;
+    this.rate = Math.max(this.sourceRate * 0.5, Math.min(this.sourceRate * 2, this.rate));
   }
 
   fadeOut(out, from) {
@@ -92,7 +100,11 @@ class Processor extends AudioWorkletProcessor {
         this.read += whole;
         this.frac -= whole;
       }
-      if (i < out.length) this.started = false;
+      if (i < out.length) {
+        this.started = false;
+        // Bursty sources (e.g. phones) need more headroom; grow the buffer after each underrun.
+        this.target = Math.min(Math.round(this.target * 1.5), Math.round(this.sourceRate * 0.25));
+      }
     }
     if (i < out.length) this.fadeOut(out, i);
     for (let channel = 1; channel < channels.length; ++channel) channels[channel].set(out);
