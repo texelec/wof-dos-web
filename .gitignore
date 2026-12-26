@@ -18,4 +18,8 @@ decompile/functions.txt
 decompile/dat-xrefs.txt
 decompile/data-file-refs.txt
 decompile/data-instructions.txt
-decompile/decompiled.txt*.zip
+decompile/decompiled.txt
+
+# Archives that may contain the game files
+*.zip
+
