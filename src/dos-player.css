@@ -73,6 +73,10 @@ body {
   user-select: none;
 }
 
+#touch-keys button.down {
+  filter: brightness(0.7);
+}
+
 #touch-keys .key-row button[data-key="enter"] {
   background: #ff5555;
 }
