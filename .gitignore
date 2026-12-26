@@ -18,4 +18,4 @@ decompile/functions.txt
 decompile/dat-xrefs.txt
 decompile/data-file-refs.txt
 decompile/data-instructions.txt
-decompile/decompiled.txt
+decompile/decompiled.txt*.zip
