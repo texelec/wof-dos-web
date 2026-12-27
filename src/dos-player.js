@@ -126,6 +126,7 @@ function start(files) {
   player.setNoCloud(true);
   player.setKiosk(true);
   dosPlayer = player;
+  keepScreenAwake();
 }
 
 function showFilePicker(message) {
@@ -219,8 +220,29 @@ function setPaused(value) {
   dosPlayer?.setPaused(value);
   pauseButton.setAttribute("aria-pressed", String(value));
   pauseButton.textContent = value ? "Resume" : "Pause";
+  keepScreenAwake();
 }
 pauseButton.addEventListener("click", () => setPaused(!paused));
+
+// Keeps the screen on while a game is running and not paused. The browser drops
+// the lock whenever the page is hidden, so it is requested again on return.
+let wakeLock = null;
+let wakeRequest = null;
+function keepScreenAwake() {
+  if (!dosPlayer || paused || document.hidden) {
+    wakeLock?.release().catch(() => {});
+    wakeLock = null;
+    return;
+  }
+  if (wakeLock || wakeRequest || !navigator.wakeLock) return;
+  wakeRequest = navigator.wakeLock.request("screen").then((lock) => {
+    wakeRequest = null;
+    wakeLock = lock;
+    lock.addEventListener("release", () => { if (wakeLock === lock) wakeLock = null; });
+    keepScreenAwake();
+  }, () => { wakeRequest = null; });
+}
+document.addEventListener("visibilitychange", keepScreenAwake);
 
 if (import.meta.env.PROD && "serviceWorker" in navigator && isSecureContext) {
   // Reload once when an updated version takes over, unless a game is already running.
