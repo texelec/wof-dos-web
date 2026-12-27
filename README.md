@@ -35,7 +35,7 @@ The app remembers the files. Later launches go straight to the **Puzzles** and *
 
 1. **Copy the `wof` folder to the phone,** for example into the **Download** folder. Copy it over a USB cable from a computer, or download it from Google Drive. If you copy a `.zip`, you can keep it as is or extract it with the **Files by Google** app.
 2. **Open the site in Chrome:** <https://texelec.github.io/wof-dos-web/>
-3. **Install it:** tap the **⋮** menu (top right, next to the address bar), then **Add to Home screen** (or **Install app**), then **Install**. If you don't see **⋮**, you are in another app's built-in browser; open the link in Chrome itself.
+3. **Install it:** tap the **Install app** button next to **Play**, then **Install**. If there's no button, tap the **⋮** menu (top right, next to the address bar), then **Add to Home screen** (or **Install app**), then **Install**, not **Create shortcut**. A shortcut opens in a Chrome tab with the address bar; the installed app doesn't. If you don't see **⋮**, you are in another app's built-in browser; open the link in Chrome itself.
 4. **Open Wheel from the home screen or app drawer.**
 5. **Load the game files:** tap **Choose game folder**, open the `wof` folder, and tap **Use this folder**, then **Allow**. The game starts once all seven files show a ✓. Folder picking needs Chrome 132 or later. If your phone only lets you pick single files, tap **Choose files or .zip** instead and pick a `.zip` of the folder, or pick the files one at a time; each pick adds to the ✓ list.
 6. Pick a puzzle set with the **Puzzles** button, then tap **Play**.

@@ -231,6 +231,21 @@ if (import.meta.env.PROD && "serviceWorker" in navigator && isSecureContext) {
   navigator.serviceWorker.register("sw.js").catch((error) => console.warn("Offline mode unavailable:", error));
 }
 
+// Chrome and Edge offer installing as an app (no address bar); show it as a button.
+const installButton = document.querySelector("#install-app");
+let installPrompt;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  installButton.hidden = true;
+  await installPrompt?.prompt();
+  installPrompt = undefined;
+});
+window.addEventListener("appinstalled", () => { installButton.hidden = true; });
+
 async function localFiles() {
   const response = await fetch("local-dos.json");
   if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return null;
