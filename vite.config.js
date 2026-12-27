@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, searchForWorkspaceRoot } from "vite";
 import { DOS_FILES } from "./src/dos-files.js";
 import { patchEmulatorsJs } from "./src/dos-audio-worklet.js";
+import { patchWdosboxJs } from "./src/dos-sleep-patch.js";
 
 const emulatorDirectory = new URL("./dist/emulators/", import.meta.resolve("js-dos/package.json"));
 const emulatorFiles = new Map([
@@ -21,7 +22,9 @@ const emulatorFiles = new Map([
 
 async function readEmulatorFile(name) {
   const bytes = await readFile(new URL(name, emulatorDirectory));
-  return name === "emulators.js" ? patchEmulatorsJs(bytes.toString("utf8")) : bytes;
+  if (name === "emulators.js") return patchEmulatorsJs(bytes.toString("utf8"));
+  if (name === "wdosbox.js") return patchWdosboxJs(bytes.toString("utf8"));
+  return bytes;
 }
 
 async function publicFiles() {

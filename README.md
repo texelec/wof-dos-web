@@ -135,6 +135,7 @@ To host it yourself, upload `dist/` to any static HTTPS host. The host must serv
 - `src/touch-keys.js`: the on-screen keys for phones.
 - `src/answers-dat.js` and `src/puzzle-sets.js`: read and write the game's `ANSWERS.DAT` format, build the file for the chosen puzzle set, and save which puzzles the game has used. The browser copy of the game's files is discarded when the page closes, so the app saves this record itself.
 - `src/dos-audio-worklet.js`: replaces the js-dos audio output. With default settings, DOSBox delivered 12–30% more samples than its declared rate, which made the stock audio buffer grow and skip. The replacement resamples at the measured input rate and keeps about 100 ms buffered. It also runs the audio context at 44.1 kHz. The DOSBox mixer uses `blocksize=512` and `prebuffer=0`.
+- `src/dos-sleep-patch.js`: patches `wdosbox.js` so the emulator worker wakes itself from each sleep with a timer. Stock js-dos sends a message to the page and back for every sleep, about 12,000 per second, and Safari leaked memory on that traffic until the tab crashed after some minutes of play. Emulation speed is unchanged.
 - `vite.config.js`: copies the patched js-dos files into the build, and generates the offline service worker (`sw.js`) and the local-preview file route.
 
 ## Other parts of this repository
