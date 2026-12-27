@@ -101,6 +101,7 @@ A new file also needs an entry in `PUZZLE_SETS` in `src/puzzle-sets.js`. Run `np
 
 - **The page keeps asking for files:** the list on the page shows which files are still missing (•). Pick the folder again, or pick the missing files; picks add up. The names must match the table above. **Start over** clears the list.
 - **No sound:** tap or click the game screen once; browsers start audio only after a tap or click. On iPhone, also check that the silent switch is off.
+- **The game restarted after a stray tap or swipe:** a game in progress can't be saved, so a reload starts over (your used-puzzle record is kept). The page turns off pull-to-refresh during play, and desktop and Android browsers ask before leaving; iPhone Safari doesn't ask. To get rid of the browser's address bar and its reload button, play from the Home Screen app.
 - **The app still shows an old version after an update:** close and reopen it. The new version is used from the next launch.
 - **Opening the downloaded `index.html` file directly doesn't work:** browsers block the emulator on `file://` pages. Use the website, or run your own copy as described below.
 

@@ -96,6 +96,12 @@ function start(files) {
   screen.hidden = false;
   touchKeys.hidden = false;
   picker.hidden = true;
+  document.body.classList.add("playing");
+  // A game in progress can't be restored, so ask before a stray refresh or back gesture ends it.
+  window.addEventListener("beforeunload", (event) => {
+    event.preventDefault();
+    event.returnValue = "";
+  });
   const player = window.Dos(screen, {
     pathPrefix: new URL("emulator/", location.href).href,
     dosboxConf,

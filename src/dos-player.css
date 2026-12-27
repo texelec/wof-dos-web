@@ -1,3 +1,12 @@
+/* No pull-to-refresh or bounce, which a stray swipe could use to reload the game. */
+html, body {
+  overscroll-behavior: none;
+}
+
+body.playing .dos-shell h1, body.playing .intro {
+  display: none;
+}
+
 body {
   margin: 0;
   background: #111;
